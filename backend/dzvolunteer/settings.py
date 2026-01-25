@@ -44,7 +44,7 @@ INSTALLED_APPS = [
 ]
 
 
-ALLOWED_HOSTS = ["your-render-backend.onrender.com"]
+ALLOWED_HOSTS = ["https://dz-volunteer-1.onrender.com"]
 
 # Database (we'll use environment variables from Render)
 DATABASES = {
