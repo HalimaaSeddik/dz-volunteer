@@ -1,6 +1,18 @@
  @import "tailwindcss";
 
 
+@theme {
+  --color-primary: #0B8D46;
+    --color-secondary: #A0DC9F;
+    --color-tertiary: #F5F5DC;
+  --font-sans: "Inter", sans-serif;
+}
+@utility btn {
+  background-color: var(--color-primary);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 6px;
+}
 /*
 
 #root {
