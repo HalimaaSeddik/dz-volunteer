@@ -344,6 +344,18 @@ class OrganizationMissionsView(generics.ListCreateAPIView):
         serializer.save(organization=self.request.user.organization_profile)
 
 
+class OrganizationMissionDetailView(generics.RetrieveUpdateDestroyAPIView):
+    """
+    Détail, mise à jour et suppression d'une mission de l'organisation
+    """
+
+    permission_classes = [IsOrganization]
+    serializer_class = MissionCreateSerializer  # Or MissionDetailSerializer if exists
+
+    def get_queryset(self):
+        return Mission.objects.filter(organization=self.request.user.organization_profile)
+
+
 class MissionApplicationsView(generics.ListAPIView):
     """
     Candidatures pour une mission (Page 18)
