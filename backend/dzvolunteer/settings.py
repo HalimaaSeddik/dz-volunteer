@@ -24,6 +24,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 DEBUG = config("DEBUG", default=False, cast=bool)
 ALLOWED_HOSTS = ["*"] """
 
+ALLOWED_HOSTS = ["https://dz-volunteer-1.onrender.com"]
 # Application definition
 INSTALLED_APPS = [
     "django.contrib.admin",
