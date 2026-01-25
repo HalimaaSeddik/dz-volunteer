@@ -348,7 +348,7 @@ Filtres : `status=upcoming|completed|all`
 ### Tableau de Bord
 
 ```http
-GET /api/missions/organization/dashboard/
+++++++++++++++++++++++++GET /api/missions/organization/dashboard/
 Authorization: Bearer {token}
 ```
 

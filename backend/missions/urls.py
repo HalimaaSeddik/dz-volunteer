@@ -17,6 +17,7 @@ from .views import (
     MyMissionsView,
     # Espace Organisation
     OrganizationDashboardView,
+    OrganizationMissionDetailView,
     OrganizationMissionsView,
     OrganizationPublicProfileView,
     RespondToApplicationView,
@@ -55,6 +56,11 @@ urlpatterns = [
     path(
         "organization/missions/", OrganizationMissionsView.as_view(), name="organization_missions"
     ),  # Page 16, 17
+    path(
+        "organization/missions/<int:pk>/",
+        OrganizationMissionDetailView.as_view(),
+        name="organization_mission_detail",
+    ),  # Update/Delete mission
     path(
         "organization/mission/<int:mission_id>/applications/",
         MissionApplicationsView.as_view(),

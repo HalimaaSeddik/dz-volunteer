@@ -93,11 +93,32 @@ class RegisterOrganizationSerializer(serializers.Serializer):
 
 
 class VolunteerProfileSerializer(serializers.ModelSerializer):
+    # Include user fields for update
+    first_name = serializers.CharField(source='user.first_name', required=False)
+    last_name = serializers.CharField(source='user.last_name', required=False)
+    email = serializers.EmailField(source='user.email', required=False)
+    phone = serializers.CharField(source='user.phone', required=False)
     user = UserSerializer(read_only=True)
 
     class Meta:
         model = Volunteer
         fields = "__all__"
+
+    def update(self, instance, validated_data):
+        # Handle user fields
+        user_data = {}
+        for field in ['first_name', 'last_name', 'email', 'phone']:
+            if field in validated_data:
+                user_data[field] = validated_data.pop(field)
+        
+        if user_data:
+            user = instance.user
+            for attr, value in user_data.items():
+                setattr(user, attr, value)
+            user.save()
+        
+        # Update volunteer fields
+        return super().update(instance, validated_data)
 
 
 # ========== ORGANIZATION SERIALIZERS ==========

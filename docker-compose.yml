@@ -26,7 +26,11 @@ services:
       context: ./backend
       dockerfile: Dockerfile
     container_name: dzvolunteer_backend
-    command: sh -c "python manage.py migrate && python manage.py init_data && python manage.py runserver 0.0.0.0:8000"
+    command: sh -c "python manage.py migrate  && python manage.py runserver 0.0.0.0:8000"
+
+
+
+
     volumes:
       - ./backend:/app
       - static_volume:/app/staticfiles
@@ -38,6 +42,7 @@ services:
       - DEBUG=True
       - DB_NAME=dzvolunteer
       - DB_USER=postgres
+
       - DB_PASSWORD=20772077
       - DB_HOST=db
       - DB_PORT=5432
@@ -72,7 +77,3 @@ volumes:
   postgres_data:
   static_volume:
   media_volume:
-
-networks:
-  default:
-    name: dzvolunteer_network
