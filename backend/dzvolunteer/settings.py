@@ -60,7 +60,7 @@ DATABASES = {
 
 # CORS (allow Netlify frontend)
 CORS_ALLOWED_ORIGINS = [
-    "https://your-netlify-site.netlify.app"
+    "https://dz-volunteer.netlify.app"
 ]
 STATIC_ROOT = BASE_DIR / "staticfiles"
 STATIC_URL = "/static/"
