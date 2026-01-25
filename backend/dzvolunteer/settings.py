@@ -43,6 +43,28 @@ INSTALLED_APPS = [
     "odd",
 ]
 
+
+ALLOWED_HOSTS = ["your-render-backend.onrender.com"]
+
+# Database (we'll use environment variables from Render)
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": os.environ.get("DB_NAME"),
+        "USER": os.environ.get("DB_USER"),
+        "PASSWORD": os.environ.get("DB_PASSWORD"),
+        "HOST": os.environ.get("DB_HOST"),
+        "PORT": os.environ.get("DB_PORT", "5432"),
+    }
+}
+
+# CORS (allow Netlify frontend)
+CORS_ALLOWED_ORIGINS = [
+    "https://your-netlify-site.netlify.app"
+]
+STATIC_ROOT = BASE_DIR / "staticfiles"
+STATIC_URL = "/static/"
+
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
