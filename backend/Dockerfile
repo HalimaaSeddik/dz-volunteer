@@ -39,8 +39,10 @@ RUN useradd -m -u 1000 django && \
 USER django
 
 # Collecter les fichiers statiques (sera exécuté au démarrage)
-RUN python manage.py collectstatic --noinput || true
 
+
+
+CMD ["gunicorn", "dzvolunteer.wsgi:application", "--bind", "0.0.0.0:8000"]
 # Exposer le port
 EXPOSE 8000
 
