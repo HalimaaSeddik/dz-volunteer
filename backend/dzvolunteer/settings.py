@@ -7,10 +7,13 @@ from pathlib import Path
 
 from decouple import config
 import os
+import os
+
+ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS", "").split(",")
 
 SECRET_KEY = config("SECRET_KEY")
 DEBUG = config("DEBUG", default=True, cast=bool)
-ALLOWED_HOSTS = ["localhost", "127.0.0.1", "dz-volunteer-1.onrender.com","dz-volunteer-4.onrender.com","0.0.0.0"] 
+#ALLOWED_HOSTS = ["localhost", "127.0.0.1", "dz-volunteer-1.onrender.com","dz-volunteer-4.onrender.com","0.0.0.0"] 
 
 
 
@@ -23,11 +26,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 """ SECRET_KEY = config("SECRET_KEY")
 DEBUG = config("DEBUG", default=False, cast=bool)
 ALLOWED_HOSTS = ["*"] """
-ALLOWED_HOSTS = [
-    "dz-volunteer-1.onrender.com",
-    "localhost",
-    "127.0.0.1"
-]
+#ALLOWED_HOSTS = [
+ #   "dz-volunteer-1.onrender.com",
+  #  "localhost",
+   # "127.0.0.1"
+#]
 # Application definition
 INSTALLED_APPS = [
     "django.contrib.admin",
