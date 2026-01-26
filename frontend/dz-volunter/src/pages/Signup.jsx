@@ -100,7 +100,6 @@ try {
      } else {
          toast.error("Registration failed. Please try again.");
      }
-       console.log(newdata);
     } catch (error) {
         console.error("Error posting data:", error);
         toast.error("Registration failed. Please check your inputs.");
@@ -116,7 +115,7 @@ try {
      } else {
          toast.error("Login failed. Please check your credentials.");
      }
-        console.log(newdata);
+    
     } catch (error) {
         console.error("Error posting data:", error);
         toast.error("Login failed. Please try again.");
@@ -136,7 +135,7 @@ try {
      } else {
          toast.error("Registration failed. Please try again.");
      }
-        console.log(newdata);
+        
     } catch (error) {
         console.error("Error posting data:", error.message);
         toast.error("Registration failed. Please check your inputs.");
@@ -154,9 +153,9 @@ try {
      } else {
          toast.error("Login failed. Please check your credentials.");
      }
-        console.log(newdata);
+      
     } catch (error) {
-        console.log(newdata);
+      
         console.error("Error posting data:", error.message);
         toast.error("Login failed. Please try again.");
         setSubmit(false);
