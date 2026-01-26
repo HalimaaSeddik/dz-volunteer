@@ -1,3 +1,4 @@
+
 """
 Configuration Django pour DZ-Volunteer
 """
@@ -7,24 +8,19 @@ from datetime import timedelta
 from decouple import config
 import os
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-
-SECRET_KEY = config("SECRET_KEY")
-DEBUG = config("DEBUG", default=False, cast=bool)
-
-ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS", "").split(",")
 # Build paths inside the project
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Security settings
-""" SECRET_KEY = config("SECRET_KEY")
+SECRET_KEY = config("SECRET_KEY")
 DEBUG = config("DEBUG", default=False, cast=bool)
-ALLOWED_HOSTS = ["*"] """
-#ALLOWED_HOSTS = [
- #   "dz-volunteer-1.onrender.com",
-  #  "localhost",
-   # "127.0.0.1"
-#]
+
+ALLOWED_HOSTS = [
+    "dz-volunteer-1.onrender.com",
+    "localhost",
+    "127.0.0.1",
+]
+
 # Application definition
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -44,14 +40,12 @@ INSTALLED_APPS = [
     "odd",
 ]
 
-SECURE_SSL_REDIRECT = True  # redirect HTTP to HTTPS
+# Security for production
+SECURE_SSL_REDIRECT = True
 CSRF_COOKIE_SECURE = True
 SESSION_COOKIE_SECURE = True
 
-
-# Database (we'll use environment variables from Render)
-
-
+# Database
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
@@ -63,21 +57,29 @@ DATABASES = {
     }
 }
 
-
-
-# CORS (allow Netlify frontend)
+# CORS settings
 CORS_ALLOWED_ORIGINS = [
-    "https://dz-volunteer.netlify.app"
+    "https://dz-volunteer.netlify.app",
 ]
 CORS_ALLOW_CREDENTIALS = True
-STATIC_ROOT = BASE_DIR / "staticfiles"
-STATIC_URL = "/static/"
+
 CSRF_TRUSTED_ORIGINS = [
     "https://dz-volunteer.netlify.app",
     "https://dz-volunteer-1.onrender.com",
 ]
+
+CORS_ALLOW_HEADERS = [
+    "accept",
+    "authorization",
+    "content-type",
+    "origin",
+    "x-csrftoken",
+    "x-requested-with",
+]
+
+# Middleware
 MIDDLEWARE = [
- "corsheaders.middleware.CorsMiddleware",
+    "corsheaders.middleware.CorsMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -88,14 +90,8 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = "dzvolunteer.urls"
-CORS_ALLOW_HEADERS = [
-    "accept",
-    "authorization",
-    "content-type",
-    "origin",
-    "x-csrftoken",
-    "x-requested-with",
-]
+
+# Templates
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
@@ -113,9 +109,6 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = "dzvolunteer.wsgi.application"
-
-# Database PostgreSQL
-
 
 # Custom User Model
 AUTH_USER_MODEL = "accounts.User"
@@ -145,10 +138,10 @@ TIME_ZONE = "Africa/Algiers"
 USE_I18N = True
 USE_TZ = True
 
-# Static files (CSS, JavaScript, Images)
+# Static files
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
-STATICFILES_DIRS = [BASE_DIR / "static"]
+# Remove STATICFILES_DIRS if you don't have a static folder
 
 # Media files
 MEDIA_URL = "media/"
@@ -157,15 +150,12 @@ MEDIA_ROOT = BASE_DIR / "media"
 # Default primary key field type
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-# CORS settings
-
-
 # REST Framework
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": (
         "rest_framework_simplejwt.authentication.JWTAuthentication",
     ),
-    "DEFAULT_PERMISSION_CLASSES": ("rest_framework.permissions.IsAuthenticated",),
+    "DEFAULT_PERMISSION_CLASSES": ("rest_framework.permissions.AllowAny",),  # Changed to AllowAny
     "DEFAULT_FILTER_BACKENDS": (
         "django_filters.rest_framework.DjangoFilterBackend",
         "rest_framework.filters.SearchFilter",
@@ -183,8 +173,9 @@ SIMPLE_JWT = {
     "BLACKLIST_AFTER_ROTATION": True,
 }
 
-# Email Configuration (à configurer selon vos besoins)
+# Email Configuration
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+
 
 # Wilayas d'Algérie
 WILAYAS = [
