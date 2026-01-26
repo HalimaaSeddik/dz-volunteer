@@ -32,7 +32,7 @@ export async function volunteerRegister(dataSignup) {
     formData.append("first_name", dataSignup.Full_Name);
     formData.append("last_name", dataSignup.Last_Name);
     formData.append("phone", "0555123456");
-    const response = await axios.post("/auth/register/volunteer/", formData, {
+    const response = await api.post("/auth/register/volunteer/", formData, {
         headers: { "Content-Type": "multipart/form-data" },
     })
     .catch(function (error) {
@@ -48,7 +48,7 @@ export async function refreshAccessToken() {
         return;
     }
     try {
-        const res = await axios.post("/token/refresh/", {
+        const res = await api.post("/token/refresh/", {
             refresh: refresh,
         });
         localStorage.setItem("tokens", JSON.stringify(res.data));
@@ -70,7 +70,7 @@ export async function volunteerLogin(dataSignup, setError) {
     formData.append("email", dataSignup.Email);
     formData.append("password", dataSignup.Password);
     try {
-        const response = await axios.post("/auth/login/", formData, {
+        const response = await api.post("/auth/login/", formData, {
             headers: { "Content-Type": "multipart/form-data" },
         });
         localStorage.setItem("tokens", JSON.stringify(response.data.tokens));
@@ -82,7 +82,7 @@ export async function volunteerLogin(dataSignup, setError) {
 }
 
 export async function getVolunteerProfile(token) {
-    const response = await axios.get("/auth/profile/volunteer/", {
+    const response = await api.get("/auth/profile/volunteer/", {
         headers: {
             Authorization: `Bearer ${token}`,
         },
@@ -92,7 +92,7 @@ export async function getVolunteerProfile(token) {
 
 export async function updateVolunteerProfile(token, data) {
     const isFormData = data instanceof FormData;
-    const response = await axios.put("/auth/profile/volunteer/", data, {
+    const response = await api.put("/auth/profile/volunteer/", data, {
         headers: {
             Authorization: `Bearer ${token}`,
             ...(isFormData ? { "Content-Type": "multipart/form-data" } : { "Content-Type": "application/json" }),
@@ -104,7 +104,7 @@ export async function updateVolunteerProfile(token, data) {
 export async function joinMission(token, mission_id) {
     const formData = new FormData();
     formData.append("message", "Bonjour, je suis très motivé pour cette mission...");
-    const response = await axios.post(`/missions/volunteer/apply/${mission_id}/`, formData, {
+    const response = await api.post(`/missions/volunteer/apply/${mission_id}/`, formData, {
         headers: { 
             "Content-Type": "multipart/form-data",
             "Authorization": `Bearer ${token}`
@@ -120,7 +120,7 @@ export async function joinMission(token, mission_id) {
 }    
 
 export async function myCondidates(token, status) {
-    const response = await axios.get(`/missions/volunteer/applications/?status=${status}`, {
+    const response = await api.get(`/missions/volunteer/applications/?status=${status}`, {
         headers: {
             "Authorization": `Bearer ${token}`,
         },
@@ -132,7 +132,7 @@ export async function myCondidates(token, status) {
 } 
 
 export async function myMission(token, status) {
-    const response = await axios.get(`/missions/volunteer/dashboard/?status=${status}`, {
+    const response = await api.get(`/missions/volunteer/dashboard/?status=${status}`, {
         headers: {
             "Authorization": `Bearer ${token}`,
         },
@@ -141,7 +141,7 @@ export async function myMission(token, status) {
 }
 
 export async function mySkills(token) {
-    const response = await axios.get("/skills/my-skills/", {
+    const response = await api.get("/skills/my-skills/", {
         headers: {
             "Authorization": `Bearer ${token}`,
         },
@@ -150,7 +150,7 @@ export async function mySkills(token) {
 }
 
 export async function getAllSkills(token) {
-    const response = await axios.get("/skills/", {
+    const response = await api.get("/skills/", {
         headers: {
             "Authorization": `Bearer ${token}`,
         },
@@ -161,7 +161,7 @@ export async function getAllSkills(token) {
 export async function addSkill(token, skillId) {
     const formData = new FormData();
     formData.append("skill_id", skillId);
-    const response = await axios.post("/skills/my-skills/", formData, {
+    const response = await api.post("/skills/my-skills/", formData, {
         headers: {
             "Authorization": `Bearer ${token}`,
             "Content-Type": "multipart/form-data",
@@ -171,7 +171,7 @@ export async function addSkill(token, skillId) {
 }
 
 export async function removeSkill(token, skillId) {
-    const response = await axios.delete(`/skills/my-skills/${skillId}/`, {
+    const response = await api.delete(`/skills/my-skills/${skillId}/`, {
         headers: {
             "Authorization": `Bearer ${token}`,
         },
