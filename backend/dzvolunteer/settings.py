@@ -44,7 +44,9 @@ INSTALLED_APPS = [
     "odd",
 ]
 
-
+SECURE_SSL_REDIRECT = True  # redirect HTTP to HTTPS
+CSRF_COOKIE_SECURE = True
+SESSION_COOKIE_SECURE = True
 
 
 # Database (we'll use environment variables from Render)
