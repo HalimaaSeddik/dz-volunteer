@@ -2,23 +2,17 @@
 Configuration Django pour DZ-Volunteer
 """
 
-from datetime import timedelta
 from pathlib import Path
-
+from datetime import timedelta
 from decouple import config
 import os
-import os
 
-ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS", "").split(",")
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = config("SECRET_KEY")
-DEBUG = config("DEBUG", default=True, cast=bool)
-#ALLOWED_HOSTS = ["localhost", "127.0.0.1", "dz-volunteer-1.onrender.com","dz-volunteer-4.onrender.com","0.0.0.0"] 
+DEBUG = config("DEBUG", default=False, cast=bool)
 
-
-
-AUTH_USER_MODEL = 'accounts.User'
-
+ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS", "").split(",")
 # Build paths inside the project
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -51,10 +45,10 @@ INSTALLED_APPS = [
 ]
 
 
-ALLOWED_HOSTS = ["https://dz-volunteer-1.onrender.com"]
+
 
 # Database (we'll use environment variables from Render)
-from decouple import config
+
 
 DATABASES = {
     "default": {
@@ -67,8 +61,7 @@ DATABASES = {
     }
 }
 
-SECRET_KEY = config("SECRET_KEY")
-DEBUG = config("DEBUG", default=False, cast=bool)
+
 
 # CORS (allow Netlify frontend)
 CORS_ALLOWED_ORIGINS = [
@@ -109,16 +102,7 @@ TEMPLATES = [
 WSGI_APPLICATION = "dzvolunteer.wsgi.application"
 
 # Database PostgreSQL
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.postgresql",
-        "NAME": config("DB_NAME"),
-        "USER": config("DB_USER"),
-        "PASSWORD": config("DB_PASSWORD"),
-        "HOST": config("DB_HOST"),
-        "PORT": config("DB_PORT"),
-    }
-}
+
 
 # Custom User Model
 AUTH_USER_MODEL = "accounts.User"
