@@ -82,7 +82,14 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = "dzvolunteer.urls"
-
+CORS_ALLOW_HEADERS = [
+    "accept",
+    "authorization",
+    "content-type",
+    "origin",
+    "x-csrftoken",
+    "x-requested-with",
+]
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
