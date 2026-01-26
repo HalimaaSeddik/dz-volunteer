@@ -54,7 +54,7 @@ formData.append("representative_email", dataSignup.Email);
 formData.append("logo", dataSignup.Logo);
 formData.append("description", dataSignup.Description);
 console.log(formData)
-    const response = await axios.post("/auth/register/organization/", formData, {
+    const response = await api.post("/auth/register/organization/", formData, {
   headers: { "Content-Type": "multipart/form-data" },
 })
     
@@ -71,7 +71,7 @@ console.log(formData)
 ///GET /api/missions/organization/dashboard/     Authorization: Bearer {token}
 
 export async function getOrganisationMissions(token){
-    const response = await axios.get('/missions/organization/missions/',
+    const response = await api.get('/missions/organization/missions/',
      {   headers: {
          "Authorization": `Bearer ${token}`
         }});
@@ -80,12 +80,12 @@ export async function getOrganisationMissions(token){
 
 
     export async function getOrganisations(){
-    const response = await axios.get('/organization/dashboard/');
+    const response = await api.get('/organization/dashboard/');
      return response.data ;
     }
 
 export async function getOrgProfile(token) {
-    const response = await axios.get("/auth/profile/organization/", {
+    const response = await api.get("/auth/profile/organization/", {
         headers: {
             Authorization: `Bearer ${token}`,
         },
@@ -94,7 +94,7 @@ export async function getOrgProfile(token) {
 }
 
 export async function createMission(token, missionData) {
-    const response = await axios.post("/missions/organization/missions/", missionData, {
+    const response = await api.post("/missions/organization/missions/", missionData, {
         headers: {
             Authorization: `Bearer ${token}`,
         },
@@ -103,7 +103,7 @@ export async function createMission(token, missionData) {
 }
 
 export async function getODDs(token) {
-    const response = await axios.get("/odd/", {
+    const response = await api.get("/odd/", {
         headers: {
             Authorization: `Bearer ${token}`,
         },
@@ -112,7 +112,7 @@ export async function getODDs(token) {
 }
 
 export async function getMissionApplications(token, missionId) {
-    const response = await axios.get(`/missions/organization/mission/${missionId}/applications/?status=ONGOING`, {
+    const response = await api.get(`/missions/organization/mission/${missionId}/applications/?status=ONGOING`, {
         headers: {
             Authorization: `Bearer ${token}`,
         },
@@ -121,7 +121,7 @@ export async function getMissionApplications(token, missionId) {
 }
 
 export async function validateHours(token, missionId, validations) {
-    const response = await axios.post(`/missions/organization/mission/${missionId}/validate-hours/`, { validations }, {
+    const response = await api.post(`/missions/organization/mission/${missionId}/validate-hours/`, { validations }, {
         headers: {
             Authorization: `Bearer ${token}`,
         },
@@ -130,7 +130,7 @@ export async function validateHours(token, missionId, validations) {
 }
 
 export async function updateMission(token, missionId, missionData) {
-    const response = await axios.patch(`/missions/organization/missions/${missionId}/`, missionData, {
+    const response = await api.patch(`/missions/organization/missions/${missionId}/`, missionData, {
         headers: {
             Authorization: `Bearer ${token}`,
         },
@@ -139,7 +139,7 @@ export async function updateMission(token, missionId, missionData) {
 }
 
 export async function deleteMission(token, missionId) {
-    const response = await axios.delete(`/missions/organization/missions/${missionId}/`, {
+    const response = await api.delete(`/missions/organization/missions/${missionId}/`, {
         headers: {
             Authorization: `Bearer ${token}`,
         },
