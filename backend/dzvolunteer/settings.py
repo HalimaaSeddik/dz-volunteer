@@ -69,9 +69,13 @@ DATABASES = {
 CORS_ALLOWED_ORIGINS = [
     "https://dz-volunteer.netlify.app"
 ]
+CORS_ALLOW_CREDENTIALS = True
 STATIC_ROOT = BASE_DIR / "staticfiles"
 STATIC_URL = "/static/"
-
+CSRF_TRUSTED_ORIGINS = [
+    "https://dz-volunteer.netlify.app",
+    "https://dz-volunteer-1.onrender.com",
+]
 MIDDLEWARE = [
  "corsheaders.middleware.CorsMiddleware",
     "django.middleware.security.SecurityMiddleware",
@@ -154,7 +158,7 @@ MEDIA_ROOT = BASE_DIR / "media"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # CORS settings
-CORS_ALLOW_ALL_ORIGINS = True
+
 
 # REST Framework
 REST_FRAMEWORK = {
