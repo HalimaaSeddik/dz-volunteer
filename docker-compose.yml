@@ -1,7 +1,7 @@
 version: '3.8'
 
 services:
-  # Base de données PostgreSQL
+  # PostgreSQL Database
   db:
     image: postgres:15-alpine
     container_name: dzvolunteer_db
@@ -20,17 +20,16 @@ services:
       timeout: 5s
       retries: 5
 
-  # Backend Django
+  # Django Backend
   backend:
     build:
       context: ./backend
       dockerfile: Dockerfile
     container_name: dzvolunteer_backend
-    command: sh -c "python manage.py migrate  && python manage.py runserver 0.0.0.0:8000"
-
-
-
-
+    command: >
+      sh -c "python manage.py migrate --noinput &&
+             python manage.py collectstatic --noinput &&
+             python manage.py runserver 0.0.0.0:8000"
     volumes:
       - ./backend:/app
       - static_volume:/app/staticfiles
@@ -38,26 +37,27 @@ services:
     ports:
       - "8000:8000"
     environment:
-      - SECRET_KEY=django-insecure-dev-key-change-in-production
-      - DEBUG=True
-      - DB_NAME=dzvolunteer
-      - DB_USER=postgres
-
-      - DB_PASSWORD=20772077
-      - DB_HOST=db
-      - DB_PORT=5432
-      - ALLOWED_HOSTS=localhost,127.0.0.1,backend
-      - CORS_ALLOWED_ORIGINS=http://localhost:3000,http://localhost:5173
+      DB_HOST=dpg-d5r724vgi27c738taqdg-a
+      DB_NAME=dz_volunteer_db
+      DB_PASSWORD=73gTdJOhYtlWsP6hihE0JTQSErgzJtAu
+      DB_PORT=5432
+      DB_USER=dz_volunteer_db_user
+      DEBUG=True
+      SECRET_KEY="'#)mci-b&fn8pa4yh%^p(txi%)g-c!3xiurv7uh!vjoh4)p9pkb'"
+      # Add your Render or production domain here when deploying
+      ALLOWED_HOSTS: "localhost,127.0.0.1,dz-volunteer-1.onrender.com"
+      # React frontend origins (replace with your Netlify URL in production)
+      CORS_ALLOWED_ORIGINS: "http://localhost:3000,http://localhost:5173,https://dz-volunteer.netlify.app/"
     depends_on:
       db:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8000/api/"]
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/ || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
 
-  # Frontend React (optionnel - à décommenter quand prêt)
+  # Frontend React (optional - uncomment when ready)
   # frontend:
   #   build:
   #     context: ./frontend/dz-volunter
@@ -66,7 +66,7 @@ services:
   #   ports:
   #     - "3000:3000"
   #   environment:
-  #     - REACT_APP_API_URL=http://localhost:8000/api
+  #     REACT_APP_API_URL: "http://localhost:8000/api"
   #   depends_on:
   #     - backend
   #   volumes:
