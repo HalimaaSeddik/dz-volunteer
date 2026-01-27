@@ -6,6 +6,7 @@ import Cards from "../componments/Cards";
 import { useEffect,useState } from "react";
 import { getmissiondetail , getCardsData} from "../api/mission";
 import { useParams } from "react-router-dom";
+import Mision from "./Misssion.jsx"
 function MissionDetail(){
     const { id } = useParams();
 
@@ -38,7 +39,7 @@ setCardData(newdata)
     }, []);
  return(<>
     <Navbar navtrue={true}/>
-    <MissionSection />
+    <MissionSection  />
     <div className="container mx-auto mt-32 mb-32">
         <div className="flex">
             <div className="w-3/4 mr-8">
@@ -50,13 +51,14 @@ setCardData(newdata)
          <h1 className="text-4xl font-bold text-black mb-8">Required competencies:</h1>
 
        <ul>
-        {data?.required_skills?.map((skill, index) => (
+        {Array.isArray(data?.required_skills) && data?.required_skills?.map((skill, index) => (
            <li key={index} className="text-lg text-gray-700 mb-4">{skill.name}</li>
-        ))}
+        ))
+        }
        </ul>
        </div>
        <div>
-        <Card date={data?.date}  location={data?.commune} />
+        <Card date={data?.date} location={data?.commune} />
        </div>
 
 </div>
