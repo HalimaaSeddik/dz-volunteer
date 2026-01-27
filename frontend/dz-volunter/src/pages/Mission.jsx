@@ -41,7 +41,7 @@ function Mission() {
             <MissionSection missiondetail={false} onSearchChange={handleSearchChange} />
             <div className="container mx-auto grid grid-cols-3 gap-10 p-12">
                 {missions.map((item, index) => (
-                    <Cards key={index} id={item.id} title={item.title} text={item.short_description} />
+                    <Cards key={index} id={item.id} title={item.title} dataM={item} text={item.short_description} />
                 ))}
             </div>
             <Footer />
