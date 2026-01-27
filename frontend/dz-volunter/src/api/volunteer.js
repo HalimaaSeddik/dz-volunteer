@@ -90,6 +90,7 @@ export async function getVolunteerProfile(token) {
 }
 
 export async function updateVolunteerProfile(token, data) {
+    console.log(data);
     try {
         const response = await api.put(
             "/auth/profile/volunteer/",
