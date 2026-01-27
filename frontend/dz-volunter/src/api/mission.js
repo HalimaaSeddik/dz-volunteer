@@ -74,7 +74,7 @@ import axios from "axios";
 
 // Vite uses `import.meta.env` (prefix env vars with VITE_). Avoid `process` in browser.
 const API_BASE = import.meta.env.VITE_API_BASE || "http://127.0.0.1:8000";
-const api = axios.create({ baseURL: API_BASE  });
+const api = axios.create({ baseURL: API_BASE + "/api" });
 
 function extractResults(data) {
     // DRY: if the backend uses pagination (results key), return that, else return data
