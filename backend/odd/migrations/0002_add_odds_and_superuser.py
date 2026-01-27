@@ -27,13 +27,18 @@ def create_odds(apps, schema_editor):
 def create_superuser(apps, schema_editor):
     from django.contrib.auth import get_user_model
     User = get_user_model()
-    if not User.objects.filter(username="admin").exists():
-        User.objects.create_superuser("admin", "h_seddik@estin.dz", "halima123")
+    if not User.objects.filter(email="admin@example.com").exists():
+        User.objects.create_superuser(
+            email="admin@example.com",
+            password="StrongPassword123",
+            first_name="Admin",
+            last_name="User"
+        )
 
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('odd', '0001_initial'),  # change to your last migration
+        ('odd', '0001_initial'),  # replace with your last migration
     ]
 
     operations = [
