@@ -56,7 +56,7 @@ setCardData(newdata)
        </ul>
        </div>
        <div>
-        <Card date={data?.date} data={data} location={data?.commune} />
+        <Card date={data?.date} dataM={data} location={data?.commune} />
        </div>
 
 </div>
