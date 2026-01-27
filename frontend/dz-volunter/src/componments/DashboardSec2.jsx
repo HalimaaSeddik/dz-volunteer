@@ -55,7 +55,7 @@ function DashboardSec2({profiledata}) {
       }
       fetchAllSkills();
     }
-  }, [editMode, token]);
+  }, [ token]);
 
   const handleAddSkill = async () => {
     if (selectedSkill) {
