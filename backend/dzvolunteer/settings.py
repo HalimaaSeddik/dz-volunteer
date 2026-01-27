@@ -60,6 +60,8 @@ DATABASES = {
 # CORS settings
 CORS_ALLOWED_ORIGINS = [
     "https://dz-volunteer.netlify.app",
+    "https://dz-volunteer-5.onrender.com",
+
 ]
 CORS_ALLOW_CREDENTIALS = True
 
