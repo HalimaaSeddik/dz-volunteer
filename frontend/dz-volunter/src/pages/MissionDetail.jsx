@@ -56,14 +56,14 @@ setCardData(newdata)
        </ul>
        </div>
        <div>
-        <Card date={data?.date} dataM={data} location={data?.commune} />
+        <Card date={data?.date}  location={data?.commune} />
        </div>
 
 </div>
 <h1 className="text-5xl mt-11 mb-11 font-extrabold">Missions you may be intrested in</h1>
 <div className="flex flex-wrap gap-4 pb-12">
 
-     {carddata && carddata?.map((item, index) =>{ return (<Cards key={index} id={item.id} title={item.title} text={item.short_description} />)})} 
+     {carddata && carddata?.map((item, index) =>{ return (<Cards key={index} id={item.id} dataM={item} title={item.title} text={item.short_description} />)})} 
 
 
     </div></div>
