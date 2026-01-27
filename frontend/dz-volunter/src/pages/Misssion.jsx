@@ -4,7 +4,7 @@ import homepic from  "../assets/img/homepicture.png"
 function Misssion({ mission ,id}) {
 
   // Calculate progress for progress bar
-  const fillPercentage = mission.fill_percentage || 0;
+  const fillPercentage =  0;
 
   return (
     <div className="max-w-4xl mx-auto p-6 bg-white shadow-lg rounded-2xl mt-10">
