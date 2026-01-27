@@ -20,7 +20,7 @@ ALLOWED_HOSTS = [
     "127.0.0.1",
 ]
 CSRF_TRUSTED_ORIGINS = [
-    "https://dz-volunteer.netlify.app",
+   "https://dz-volunteer-5.onrender.com",
     "https://dz-volunteer-1.onrender.com",
 ]
 # Application definition
