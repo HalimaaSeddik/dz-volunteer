@@ -87,9 +87,10 @@ function extractResults(data) {
 // Returns recent missions (used by Home cards). Uses ordering so newest appear first.
 export async function getCardsData() {
     try {
-        const resp = await api.get(`/missions/?ordering=-created_at`);
+        const resp = await api.get(`/api/missions/?ordering=-created_at`);
         return extractResults(resp.data);
     } catch (err) {
+       
         console.error("getCardsData error:", err);
         return [];
     }
