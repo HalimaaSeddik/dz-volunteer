@@ -94,6 +94,7 @@ export async function getOrgProfile(token) {
 }
 
 export async function createMission(token, missionData) {
+  console.log(missionData)
     const response = await api.post("/missions/organization/missions/", missionData, {
         headers: {
             Authorization: `Bearer ${token}`,
