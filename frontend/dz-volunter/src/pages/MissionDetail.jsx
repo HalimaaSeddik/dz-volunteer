@@ -65,8 +65,17 @@ setCardData(newdata)
 <h1 className="text-5xl mt-11 mb-11 font-extrabold">Missions you may be intrested in</h1>
 <div className="flex flex-wrap gap-4 pb-12">
 
-     {carddata && carddata?.map((item, index) =>{ console.log(item);return (<Cards key={index} id={item.id} dataM={item} title={item.title} text={item.short_description} />)})} 
-
+{Array.isArray(carddata) && carddata.map((item) => (
+  item && (
+    <Cards
+      key={item.id}
+      id={item.id}
+      dataM={item}
+      title={item.title}
+      text={item.short_description}
+    />
+  )
+))}
 
     </div></div>
 
