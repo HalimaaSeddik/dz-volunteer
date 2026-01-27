@@ -10,7 +10,7 @@ import os
 
 SECRET_KEY = config("SECRET_KEY")
 DEBUG = config("DEBUG", default=True, cast=bool)
-ALLOWED_HOSTS = ["localhost", "127.0.0.1", "0.0.0.0"] 
+ALLOWED_HOSTS = ["localhost", "127.0.0.1", "0.0.0.0","https://dz-volunteer-1.onrender.com"] 
 
 
 
@@ -24,7 +24,6 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 DEBUG = config("DEBUG", default=False, cast=bool)
 ALLOWED_HOSTS = ["*"] """
 
-ALLOWED_HOSTS = ["https://dz-volunteer-1.onrender.com"]
 # Application definition
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -128,7 +127,7 @@ MEDIA_ROOT = BASE_DIR / "media"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # CORS settings
-CORS_ALLOW_ALL_ORIGINS = True
+CORS_ALLOW_ALL_ORIGINS = ["https://dz-volunteer-1.onrender.com"]
 
 # REST Framework
 REST_FRAMEWORK = {
