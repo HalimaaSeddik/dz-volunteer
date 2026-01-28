@@ -6,6 +6,7 @@ import Cards from "../componments/Cards";
 import { useEffect,useState } from "react";
 import { getmissiondetail , getCardsData} from "../api/mission";
 import { useParams } from "react-router-dom";
+import Mision from "./Misssion.jsx"
 function MissionDetail(){
     const { id } = useParams();
 
@@ -38,7 +39,7 @@ setCardData(newdata)
     }, []);
  return(<>
     <Navbar navtrue={true}/>
-    <MissionSection />
+    <MissionSection  />
     <div className="container mx-auto mt-32 mb-32">
         <div className="flex">
             <div className="w-3/4 mr-8">
@@ -50,9 +51,10 @@ setCardData(newdata)
          <h1 className="text-4xl font-bold text-black mb-8">Required competencies:</h1>
 
        <ul>
-        {data?.required_skills?.map((skill, index) => (
+        {Array.isArray(data?.required_skills) && data?.required_skills?.map((skill, index) => (
            <li key={index} className="text-lg text-gray-700 mb-4">{skill.name}</li>
-        ))}
+        ))
+        }
        </ul>
        </div>
        <div>
@@ -63,7 +65,7 @@ setCardData(newdata)
 <h1 className="text-5xl mt-11 mb-11 font-extrabold">Missions you may be intrested in</h1>
 <div className="flex flex-wrap gap-4 pb-12">
 
-     {carddata && carddata?.map((item, index) =>{ return (<Cards key={index} id={item.id} title={item.title} text={item.short_description} />)})} 
+     {carddata && carddata?.map((item, index) =>{ console.log(item);return (<Cards key={index} id={item.id} dataM={item} title={item.title} text={item.short_description} />)})} 
 
 
     </div></div>

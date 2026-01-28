@@ -1,4 +1,4 @@
-version: '3.8'
+version: "3.9"
 
 services:
   # PostgreSQL Database
@@ -11,7 +11,7 @@ services:
       POSTGRES_PASSWORD: 20772077
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - ./verify_database.sql:/docker-entrypoint-initdb.d/verify_database.sql
+      # - ./verify_database.sql:/docker-entrypoint-initdb.d/verify_database.sql
     ports:
       - "5432:5432"
     healthcheck:
@@ -27,53 +27,33 @@ services:
       dockerfile: Dockerfile
     container_name: dzvolunteer_backend
     command: >
-      sh -c "python manage.py migrate --noinput &&
-             python manage.py collectstatic --noinput &&
-             python manage.py runserver 0.0.0.0:8000"
+      sh -c "
+        echo 'Waiting for DB...';
+        while ! nc -z db 5432; do sleep 1; done;
+        echo 'DB ready, running migrations';
+        python manage.py migrate --noinput &&
+        python manage.py collectstatic --noinput &&
+        python manage.py runserver 0.0.0.0:8000
+      "
     volumes:
       - ./backend:/app
-      - static_volume:/app/staticfiles
-      - media_volume:/app/media
+      - ./backend/staticfiles:/app/staticfiles
+      - ./backend/media:/app/media
     ports:
       - "8000:8000"
     environment:
-      DB_HOST=dpg-d5r724vgi27c738taqdg-a
-      DB_NAME=dz_volunteer_db
-      DB_PASSWORD=73gTdJOhYtlWsP6hihE0JTQSErgzJtAu
-      DB_PORT=5432
-      DB_USER=dz_volunteer_db_user
-      DEBUG=True
-      SECRET_KEY="'#)mci-b&fn8pa4yh%^p(txi%)g-c!3xiurv7uh!vjoh4)p9pkb'"
-      # Add your Render or production domain here when deploying
-      ALLOWED_HOSTS: "localhost,127.0.0.1,dz-volunteer-1.onrender.com"
-      # React frontend origins (replace with your Netlify URL in production)
-      CORS_ALLOWED_ORIGINS: "http://localhost:3000,http://localhost:5173,https://dz-volunteer.netlify.app/"
+      DB_HOST: db
+      DB_NAME: dzvolunteer
+      DB_USER: postgres
+      DB_PASSWORD: 20772077
+      DB_PORT: 5432
+      DEBUG: "True"
+      SECRET_KEY: "#)mci-b&fn8pa4yh%^p(txi%)g-c!3xiurv7uh!vjoh4)p9pkb"
+      ALLOWED_HOSTS: "localhost,127.0.0.1"
+      CORS_ALLOWED_ORIGINS: "http://localhost:3000,http://localhost:5173"
     depends_on:
       db:
         condition: service_healthy
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8000/api/ || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-
-  # Frontend React (optional - uncomment when ready)
-  # frontend:
-  #   build:
-  #     context: ./frontend/dz-volunter
-  #     dockerfile: Dockerfile
-  #   container_name: dzvolunteer_frontend
-  #   ports:
-  #     - "3000:3000"
-  #   environment:
-  #     REACT_APP_API_URL: "http://localhost:8000/api"
-  #   depends_on:
-  #     - backend
-  #   volumes:
-  #     - ./frontend/dz-volunter:/app
-  #     - /app/node_modules
 
 volumes:
   postgres_data:
-  static_volume:
-  media_volume:

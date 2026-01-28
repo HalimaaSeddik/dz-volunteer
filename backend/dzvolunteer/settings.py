@@ -60,12 +60,14 @@ DATABASES = {
 # CORS settings
 CORS_ALLOWED_ORIGINS = [
     "https://dz-volunteer.netlify.app",
+    "http://localhost:5173",
 ]
 CORS_ALLOW_CREDENTIALS = True
 
 CSRF_TRUSTED_ORIGINS = [
     "https://dz-volunteer.netlify.app",
     "https://dz-volunteer-1.onrender.com",
+    "http://localhost:5173",
 ]
 
 CORS_ALLOW_HEADERS = [

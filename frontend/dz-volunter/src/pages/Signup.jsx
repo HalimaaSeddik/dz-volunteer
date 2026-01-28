@@ -70,6 +70,7 @@ const [submit, setSubmit] = useState(false);
 
     // Signup.jsx
 let currentData;
+
 if (volunteer) 
     {
         currentData = SignupPage ? data2 : data1;
@@ -107,7 +108,8 @@ try {
     }
     }else{
      try {
-     const newdata= await volunteerLogin(inputData, setError);
+      
+     const newdata= await volunteerLogin(inputData, setError,false);
      if (newdata && newdata.tokens) {
          setToken(newdata.tokens);
          toast.success("Login successful!");
@@ -145,7 +147,7 @@ try {
 
 
                 try {
-     const newdata = await volunteerLogin(inputData, setError);
+     const newdata = await volunteerLogin(inputData, setError,true);
      if (newdata && newdata.tokens) {
          setToken(newdata.tokens);
          toast.success("Login successful!");

@@ -36,7 +36,6 @@ export async function orgRegister(dataSignup) {
     dataSignup= Object.fromEntries(formattedArray);
 console.log("API Call - orgRegister with data:",dataSignup);
 
-
 const formData = new FormData();
 formData.append("email", dataSignup.Email);
 formData.append("password", dataSignup.Password);
@@ -66,6 +65,36 @@ console.log(formData)
      return response.data ;
 
 }
+
+
+export async function orgLogin(dataSignup, setError) {
+    const array = Object.entries(dataSignup);
+    const formattedArray = array.map(element => {
+        const key = element[0].replaceAll(" ", "_");
+        return [key, element[1]];
+    });  
+    dataSignup = Object.fromEntries(formattedArray);
+    console.log("API Call - volunteerLogin with data:", dataSignup.Organisation_Email);    
+    const formData = new FormData();
+    formData.append("email", dataSignup.Organisation_Email);
+    formData.append("password", dataSignup.Password);
+    
+    try {console.log(dataSignup)
+        const response = await api.post("/auth/login/", formData, {
+            headers: { "Content-Type": "multipart/form-data" },
+        });
+        localStorage.setItem("tokens", JSON.stringify(response.data.tokens));
+        return response.data;
+    } catch (error) {
+        console.log(formData)
+        setError(error.message);
+        throw error;
+    }
+}
+
+
+
+
 
 
 ///GET /api/missions/organization/dashboard/     Authorization: Bearer {token}

@@ -57,7 +57,7 @@ class MissionListView(generics.ListAPIView):
             status="PUBLISHED", date__gte=timezone.now().date()
         ).select_related("organization", "odd")
 
-        # Filtre par compétences
+           # Filtre par compétences
         skills = self.request.query_params.get("skills", None)
         if skills:
             skill_ids = skills.split(",")

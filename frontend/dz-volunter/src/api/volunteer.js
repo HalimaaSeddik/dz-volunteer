@@ -58,7 +58,7 @@ export async function refreshAccessToken() {
     }
 }
 
-export async function volunteerLogin(dataSignup, setError) {
+export async function volunteerLogin(dataSignup, setError,org) {
     const array = Object.entries(dataSignup);
     const formattedArray = array.map(element => {
         const key = element[0].replaceAll(" ", "_");
@@ -67,15 +67,22 @@ export async function volunteerLogin(dataSignup, setError) {
     dataSignup = Object.fromEntries(formattedArray);
     console.log("API Call - volunteerLogin with data:", dataSignup.Email);    
     const formData = new FormData();
-    formData.append("email", dataSignup.Email);
+    if(org){
+  formData.append("email", dataSignup.Organisation_Email);
+    }else{
+          formData.append("email", dataSignup.Email);
+    }
+  
     formData.append("password", dataSignup.Password);
-    try {
+    
+    try {console.log(dataSignup)
         const response = await api.post("/auth/login/", formData, {
             headers: { "Content-Type": "multipart/form-data" },
         });
         localStorage.setItem("tokens", JSON.stringify(response.data.tokens));
         return response.data;
     } catch (error) {
+        console.log(formData)
         setError(error.message);
         throw error;
     }

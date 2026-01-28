@@ -51,7 +51,7 @@ help the world</h1>
 <div className='container mx-auto pb-12'>
   <h1 className='font-bold text-4xl mb-18'>Missions</h1>
   <div className='grid grid-cols-1 lg:grid-cols-3 gap-10'>
- {data && data?.map((item, index) =>{ return (<Cards key={index} id={item.id} title={item.title} text={item.short_description} />)})} 
+ {data && data?.map((item, index) =>{ return (<Cards key={index} id={item.id} dataM={item} title={item.title} text={item.short_description} />)})} 
 
   </div>
   <div className='w-full flex justify-center'>

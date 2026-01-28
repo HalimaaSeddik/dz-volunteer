@@ -74,7 +74,7 @@ import axios from "axios";
 
 // Vite uses `import.meta.env` (prefix env vars with VITE_). Avoid `process` in browser.
 const API_BASE = import.meta.env.VITE_API_BASE || "http://127.0.0.1:8000";
-const api = axios.create({ baseURL: API_BASE  });
+const api = axios.create({ baseURL: API_BASE });
 
 function extractResults(data) {
     // DRY: if the backend uses pagination (results key), return that, else return data
@@ -87,10 +87,11 @@ function extractResults(data) {
 // Returns recent missions (used by Home cards). Uses ordering so newest appear first.
 export async function getCardsData() {
       console.log(API_BASE);
-        console.log("test");
+       
     try {
       
-        const resp = await api.get(`/missions/?ordering=-created_at`);
+        const resp = await api.get(`/api/missions/?ordering=-created_at`);
+
         return extractResults(resp.data);
     } catch (err) {
         console.error("getCardsData error:", err);
@@ -100,7 +101,7 @@ export async function getCardsData() {
 
 export async function getmissiondetail(id) {
     try {
-        const resp = await api.get(`/missions/${id}/`);
+        const resp = await api.get(`/api/missions/${id}/`);
         return resp.data;
     } catch (err) {
         console.error("getmissiondetail error:", err);
@@ -111,7 +112,7 @@ export async function getmissiondetail(id) {
 // Generic missions fetch with optional filters (params is an object {wilaya, odd, search, page, page_size, ordering, ...})
 export async function getMissions(params = {}) {
     try {
-        const resp = await api.get(`/missions/`, { params });
+        const resp = await api.get(`/api/missions/`, { params });
         return extractResults(resp.data);
     } catch (err) {
         console.error("getMissions error:", err);
@@ -123,7 +124,7 @@ export async function joinMission(token, id) {
 
     try {
         const resp = await api.post(
-            `/missions/volunteer/applications/`,
+            `api/missions/volunteer/applications/`,
             { mission: id },
             {
                 headers: {

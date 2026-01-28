@@ -257,6 +257,8 @@ function DashboardSec2({profiledata}) {
                               <li key={index} className="text-lg text-gray-700 mb-2">
                                 {skill.name}
                               </li>
+
+                              
                             ))} 
                           </ul>
                        :  <p className="">No skills available.</p>}

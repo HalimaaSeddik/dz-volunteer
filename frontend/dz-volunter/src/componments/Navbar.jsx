@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { getVolunteerProfile } from "../api/volunteer";
 import { getOrgProfile } from "../api/organisation";
-
+import { CgProfile } from "react-icons/cg";
 function Navbar({navtrue}) {
     const [user, setUser] = useState(null);
     const [userType, setUserType] = useState(null);
@@ -53,8 +53,8 @@ return(
  {token ? (
      <div className="flex items-center space-x-4">
          <span>{user ? (userType === 'volunteer' ? `${user.first_name} ${user.last_name}` : user.name) : "Loading..."}</span>
-         <img src={user?.profile_picture || "/default-avatar.png"} alt="Profile" className="w-8 h-8 rounded-full" />
-         <Button text={"Logout"} onClick={handleLogout} bgcolor={"bg-red-500"} width={"w-[100px]"} height={"h-[36px]"} />
+         <img src={CgProfile || "/default-avatar.png"} alt="Profile" className="w-8 h-8 rounded-full" />
+         <Button text={"Logout"} onClick={handleLogout} bgcolor={"bg-red-500"} width={"w-[100px]"} className="rounded-full" height={"h-[36px]"} />
      </div>
  ) : (
      <Link to="/login"> <Button text={"Sign in"} bgcolor={"bg-primary"} width={"w-[114px]"} height={"h-[36px]"} /></Link>
