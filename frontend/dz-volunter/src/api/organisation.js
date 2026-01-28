@@ -133,6 +133,7 @@ export async function createMission(token, missionData) {
 
 export async function getODDs(token) {
     const response = await api.get("/odd/");
+    console.log(response.data)
     return response.data;
 }
 
