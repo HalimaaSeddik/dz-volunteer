@@ -132,11 +132,7 @@ export async function createMission(token, missionData) {
 }
 
 export async function getODDs(token) {
-    const response = await api.get("/odd/", {
-        headers: {
-            Authorization: `Bearer ${token}`,
-        },
-    });
+    const response = await api.get("/odd/");
     return response.data;
 }
 
